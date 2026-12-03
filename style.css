@@ -1,0 +1,240 @@
+
+/* CSS Variables */
+
+:root {
+    --primary-color: #4f46e5;
+    --bg-color: #f2f4fa;
+    --card-bg: white;
+    --text-color: #222222;
+    --border-color: #dddddd;
+    --shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+
+/* Dark Mode */
+
+html[data-theme="dark"] {
+    --primary-color: #a5a0ff;
+    --bg-color: #121212;
+    --card-bg: #252525;
+    --text-color: white;
+    --border-color: #444444;
+    --shadow: 0px 4px 10px rgba(0,0,0,0.4);
+}
+
+
+/* General Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background-color: var(--bg-color);
+    color: var(--text-color);
+
+    transition: 0.4s;
+}
+
+
+/* Header */
+
+header {
+    background-color: var(--card-bg);
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h2 {
+    color: var(--primary-color);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+
+/* Theme Button */
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+
+    border: none;
+    padding: 10px 15px;
+
+    border-radius: 5px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+
+/* Welcome Section */
+
+.welcome {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    color: var(--primary-color);
+}
+
+
+/* Dashboard Cards */
+
+.dashboard {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+    padding: 30px;
+
+    container-type: inline-size;
+}
+
+.card {
+    background-color: var(--card-bg);
+
+    padding: 25px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    box-shadow: var(--shadow);
+
+    transition: 0.3s;
+
+    animation: appear 1s ease;
+}
+
+
+/* Card Hover Effect */
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+}
+
+
+/* Card Heading */
+
+.card h3 {
+    color: var(--primary-color);
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+
+/* :has() Selector */
+
+.card:has(button) {
+    border-top: 4px solid var(--primary-color);
+}
+
+
+/* Container Query */
+
+@container (max-width: 600px) {
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Entrance Animation */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+
+    padding: 20px;
+
+    background-color: var(--card-bg);
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
